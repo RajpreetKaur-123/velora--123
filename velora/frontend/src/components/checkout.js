@@ -73,36 +73,6 @@ export const Checkout = () => {
                 setcart(data.cartdata || []);
             });
     }, [uid]);
-    const updateQuantity = (item, quantity) => {
-        if (quantity < 1) {
-            return;
-        }
-
-        fetch(`http://localhost:9000/api/updatecart/${item._id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                Quantity: quantity,
-                Price: item.Price
-            })
-        })
-            .then(res => res.json())
-            .then(data => {
-                if (data.statuscode === 1) {
-                    setcart(products => products.map(product =>
-                        product._id === item._id
-                            ? {
-                                ...product,
-                                Quantity: quantity,
-                                Total: quantity * item.Price
-                            }
-                            : product
-                    ));
-                }
-            });
-    };
     const subtotal = cart.reduce(
         (total, item) => total + Number(item.Total ?? item.Price * item.Quantity),
         0
