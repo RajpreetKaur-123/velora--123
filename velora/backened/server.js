@@ -16,6 +16,10 @@ const { stringify } = require("querystring")
 const jwt =require("jsonwebtoken")
 const key = process.env.JWT_SECRET;
 const mongoUri = process.env.MONGODB_URI
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:3000")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
 
 if (!mongoUri) {
     throw new Error("Missing required environment variable: MONGODB_URI")
@@ -24,9 +28,9 @@ if (!key) {
     throw new Error("Missing required environment variable: JWT_SECRET")
 }
 
-app.use(cors())
+app.use(cors({ origin: allowedOrigins }))
 app.use(express.json())
-app.listen(9000, () => {
+app.listen(process.env.PORT || 9000, () => {
     console.log("server is running")
 })
 mongoose.connect(mongoUri)

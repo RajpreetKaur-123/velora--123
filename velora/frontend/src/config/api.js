@@ -1,4 +1,9 @@
-const API_BASE_URL = (process.env.REACT_APP_API_URL || "http://localhost:9000").replace(/\/$/, "");
+const API_BASE_URL = (
+    process.env.REACT_APP_API_URL ||
+    (process.env.NODE_ENV === "production"
+        ? "https://velora-123.onrender.com"
+        : "http://localhost:9000")
+).replace(/\/$/, "");
 
 const nativeFetch = window.fetch.bind(window);
 
