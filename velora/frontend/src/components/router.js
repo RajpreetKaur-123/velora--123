@@ -1,5 +1,4 @@
 import { Routes, Route } from "react-router-dom";
-import { Navbar } from "./navbar";
 import { Hero } from "./hero";
 import { Login } from "./login";
 import { Register } from "./register";

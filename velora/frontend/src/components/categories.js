@@ -22,7 +22,6 @@ const useImagePreview = (image) => {
 export const Category = () => {
   const [categoryImage, setCategoryImage] = useState(null);
   const [CategoryName, setCategoryName] = useState("")
-  const [Categorydata, setcategorydata] = useState("")
   const [BrandName, setBrandName] = useState("")
   const [BrandImage, setBrandImage] = useState("")
   const [CategoryId, setCategoryId] = useState("")

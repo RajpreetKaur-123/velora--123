@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import {Navbar} from "./components/navbar"
 import { Footer } from './components/footer';
-import { Hero } from './components/hero';
 import Rout from './components/router';
 import { UserContext } from './components/context';
 
@@ -32,10 +31,9 @@ function App() {
       setutype(decode.usertype)
       setuid(decode.id)
       setEmail(decode.email)
-      console.log("EmailAddress is" ,Email+"and id is"+uid)
     }
   }
-})
+}, [])
   return (
     <div className="App">
      <Navbar></Navbar>
