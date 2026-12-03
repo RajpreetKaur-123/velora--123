@@ -1,0 +1,142 @@
+:root {
+  --velora-color-burgundy: #7B2438;
+  --velora-color-burgundy-deep: #561A2A;
+  --velora-color-ivory: #F8F4EE;
+  --velora-color-beige: #D9C3AA;
+  --velora-color-brown: #754C3A;
+  --velora-color-peach: #F3DFD2;
+  --velora-color-white: #FFFFFF;
+  --velora-color-ink: #302421;
+  --velora-color-muted: #806D64;
+  --velora-color-line: #E8DCD1;
+  --velora-color-focus: #A55267;
+
+  --velora-font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --velora-font-display: Georgia, "Times New Roman", serif;
+
+  --velora-space-1: 0.25rem;
+  --velora-space-2: 0.5rem;
+  --velora-space-3: 0.75rem;
+  --velora-space-4: 1rem;
+  --velora-space-6: 1.5rem;
+  --velora-space-8: 2rem;
+  --velora-space-12: 3rem;
+  --velora-content-width: 1280px;
+
+  --velora-radius-sm: 0.5rem;
+  --velora-radius-md: 0.875rem;
+  --velora-radius-lg: 1.25rem;
+  --velora-radius-pill: 999px;
+  --velora-shadow-soft: 0 16px 40px rgba(48, 36, 33, 0.09);
+  --velora-motion: 180ms ease;
+}
+
+body {
+  margin: 0;
+  font-family: var(--velora-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.velora-container {
+  width: min(calc(100% - 3rem), var(--velora-content-width));
+  margin-inline: auto;
+}
+
+.velora-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--velora-space-2);
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--velora-color-burgundy);
+  border-radius: var(--velora-radius-sm);
+  background: var(--velora-color-burgundy);
+  color: var(--velora-color-white);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--velora-motion), border-color var(--velora-motion),
+    color var(--velora-motion), transform var(--velora-motion);
+}
+
+.velora-button:hover {
+  border-color: var(--velora-color-burgundy-deep);
+  background: var(--velora-color-burgundy-deep);
+  color: var(--velora-color-white);
+  transform: translateY(-1px);
+}
+
+.velora-button:focus-visible,
+.velora-input:focus-visible,
+.velora-site-header a:focus-visible,
+.velora-site-header button:focus-visible,
+.velora-site-footer a:focus-visible {
+  outline: 3px solid var(--velora-color-focus);
+  outline-offset: 3px;
+}
+
+.velora-button--secondary {
+  border-color: var(--velora-color-beige);
+  background: transparent;
+  color: var(--velora-color-burgundy);
+}
+
+.velora-button--secondary:hover {
+  border-color: var(--velora-color-beige);
+  background: var(--velora-color-peach);
+  color: var(--velora-color-burgundy-deep);
+}
+
+.velora-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--velora-color-beige);
+  border-radius: var(--velora-radius-sm);
+  background: var(--velora-color-white);
+  color: var(--velora-color-ink);
+  font: inherit;
+}
+
+.velora-input::placeholder {
+  color: var(--velora-color-muted);
+  opacity: 1;
+}
+
+.velora-card {
+  border: 1px solid var(--velora-color-line);
+  border-radius: var(--velora-radius-md);
+  background: var(--velora-color-white);
+  box-shadow: var(--velora-shadow-soft);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .velora-container {
+    width: min(calc(100% - 2rem), var(--velora-content-width));
+  }
+}

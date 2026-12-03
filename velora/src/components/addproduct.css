@@ -1,0 +1,553 @@
+.velora-add-product-page {
+  --product-wine: var(--velora-wine, #7b2438);
+  --product-wine-dark: var(--velora-wine-dark, #561a2a);
+  --product-cream: var(--velora-cream, #f8f4ee);
+  --product-paper: var(--velora-paper, #fffdfa);
+  --product-ink: var(--velora-ink, #302421);
+  --product-muted: var(--velora-muted, #806d64);
+  --product-line: var(--velora-line, #e8dcd1);
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 100px);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  overflow-x: hidden;
+  background: var(--product-cream);
+  color: var(--product-ink);
+}
+
+.velora-add-product-page .dashboard-header {
+  width: 100%;
+  min-width: 0;
+  height: 72px;
+  min-height: 72px;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--product-line);
+  border-radius: 8px;
+  background: var(--product-paper);
+  box-shadow: 0 6px 20px rgba(48, 36, 33, 0.035);
+}
+
+.velora-add-product-page .header-left {
+  min-width: 0;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.velora-add-product-page .header-left > i,
+.velora-add-product-page .header-right > i {
+  color: var(--product-wine);
+}
+
+.velora-add-product-page .header-search {
+  width: clamp(150px, 30vw, 360px);
+  height: 42px;
+  min-width: 0;
+  border: 1px solid var(--product-line);
+  border-radius: 5px;
+  background: #fffdfa;
+}
+
+.velora-add-product-page .header-search input {
+  min-width: 0;
+  background: transparent;
+  color: var(--product-ink);
+}
+
+.velora-add-product-page .header-search input:focus {
+  outline: none;
+}
+
+.velora-add-product-page .admin-profile {
+  color: var(--product-ink);
+}
+
+.velora-add-product-page .admin-circle {
+  background: #f3e5dc;
+  color: var(--product-wine);
+}
+
+.velora-add-product-content {
+  width: min(100%, 1500px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.velora-add-product-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.velora-product-eyebrow,
+.velora-product-section-kicker {
+  margin: 0 0 0.45rem;
+  color: var(--product-wine);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.velora-add-product-heading h1,
+.velora-product-card h2 {
+  margin: 0;
+  color: var(--product-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.velora-add-product-heading h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.velora-add-product-heading > div > p:last-child {
+  margin: 0.6rem 0 0;
+  color: var(--product-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.velora-product-heading-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #e6d3c4;
+  border-radius: 12px;
+  background: #f5e8df;
+  color: var(--product-wine);
+  font-size: 1.3rem;
+}
+
+.velora-add-product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.9fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.velora-product-main,
+.velora-product-side {
+  display: grid;
+  min-width: 0;
+  gap: 1.15rem;
+}
+
+.velora-product-card {
+  min-width: 0;
+  padding: clamp(1rem, 2.2vw, 1.7rem);
+  border: 1px solid var(--product-line);
+  border-radius: 12px;
+  background: var(--product-paper);
+  box-shadow: 0 8px 26px rgba(48, 36, 33, 0.045);
+}
+
+.velora-product-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #eee5dc;
+}
+
+.velora-product-section-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  background: #f3e3da;
+  color: var(--product-wine);
+}
+
+.velora-product-section-icon.is-pricing {
+  background: #f4e9dc;
+  color: #754c3a;
+}
+
+.velora-product-section-icon.is-image {
+  background: #f7e9e1;
+  color: var(--product-wine);
+}
+
+.velora-product-section-kicker {
+  margin-bottom: 0.25rem;
+  font-size: 0.58rem;
+}
+
+.velora-product-card h2 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.velora-product-section-heading > div > p:last-child {
+  margin: 0.32rem 0 0;
+  color: var(--product-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.velora-product-fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.velora-product-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.velora-product-field-row.is-three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.velora-product-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 0.48rem;
+}
+
+.velora-product-field label {
+  color: #57463d;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.velora-product-field input,
+.velora-product-field textarea,
+.velora-product-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid #dfd1c3;
+  border-radius: 6px;
+  outline: none;
+  background: #fffdfa;
+  color: var(--product-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.velora-product-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.velora-product-field input::placeholder,
+.velora-product-field textarea::placeholder {
+  color: #a08e83;
+}
+
+.velora-product-field input:focus,
+.velora-product-field textarea:focus,
+.velora-product-field select:focus {
+  border-color: var(--product-wine);
+  box-shadow: 0 0 0 3px rgba(123, 36, 56, 0.1);
+}
+
+.velora-product-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.velora-product-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 190px;
+  min-height: 48px;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid var(--product-wine);
+  border-radius: 6px;
+  background: var(--product-wine);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.velora-product-submit:hover {
+  transform: translateY(-1px);
+  background: var(--product-wine-dark);
+  box-shadow: 0 7px 16px rgba(86, 26, 42, 0.18);
+}
+
+.velora-product-submit:focus-visible {
+  outline: 3px solid rgba(123, 36, 56, 0.25);
+  outline-offset: 2px;
+}
+
+.velora-product-upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.velora-product-upload-area {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.4rem 1rem;
+  border: 1px dashed #d7bdab;
+  border-radius: 9px;
+  background: #fcf8f3;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.velora-product-upload-area:hover {
+  border-color: var(--product-wine);
+  background: #fbf2ec;
+}
+
+.velora-product-upload-input:focus-visible + .velora-product-upload-area {
+  outline: 3px solid rgba(123, 36, 56, 0.2);
+  outline-offset: 2px;
+}
+
+.velora-product-upload-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 0.2rem;
+  border-radius: 50%;
+  background: #f2e2d8;
+  color: var(--product-wine);
+}
+
+.velora-product-upload-area strong {
+  color: var(--product-ink);
+  font-size: 0.85rem;
+}
+
+.velora-product-upload-area > span:last-of-type {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--product-muted);
+  font-size: 0.73rem;
+}
+
+.velora-product-upload-area small {
+  color: #987b6b;
+  font-size: 0.67rem;
+}
+
+.velora-product-upload-preview {
+  margin-top: 0.8rem;
+  padding: 0.45rem;
+  border: 1px solid var(--product-line);
+  border-radius: 8px;
+  background: var(--product-cream);
+}
+
+.velora-product-upload-preview img {
+  display: block;
+  width: 100%;
+  max-height: 185px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.velora-product-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.velora-product-preview-heading > span {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5e8df;
+  color: var(--product-wine);
+}
+
+.velora-product-preview-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.25;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f4e8df;
+  color: #a77a64;
+  font-size: 2rem;
+}
+
+.velora-product-preview-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.velora-product-preview-details {
+  padding-top: 1rem;
+}
+
+.velora-product-preview-category {
+  color: var(--product-wine);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.velora-product-preview-details h3 {
+  margin: 0.45rem 0;
+  overflow-wrap: anywhere;
+  color: var(--product-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.velora-product-preview-details > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--product-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.velora-product-preview-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.velora-product-preview-price strong {
+  color: var(--product-wine);
+  font-size: 1.15rem;
+}
+
+.velora-product-preview-price del {
+  color: #9c887d;
+  font-size: 0.8rem;
+}
+
+.velora-product-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #eee5dc;
+  color: var(--product-muted);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 960px) {
+  .velora-add-product-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .velora-product-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .velora-add-product-page {
+    padding: 0.8rem;
+  }
+
+  .velora-add-product-page .dashboard-header {
+    height: auto;
+    min-height: 60px;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.55rem;
+  }
+
+  .velora-add-product-page .header-left,
+  .velora-add-product-page .header-right {
+    gap: 0.55rem;
+  }
+
+  .velora-add-product-page .header-left > i {
+    font-size: 1.1rem;
+  }
+
+  .velora-add-product-page .header-search {
+    width: clamp(105px, 35vw, 180px);
+    height: 38px;
+    gap: 0.4rem;
+    padding: 0 0.55rem;
+  }
+
+  .velora-add-product-page .header-search input {
+    font-size: 0.7rem;
+  }
+
+  .velora-add-product-page .header-right > i {
+    font-size: 1rem;
+  }
+
+  .velora-add-product-page .admin-profile {
+    gap: 0.35rem;
+    font-size: 0.72rem;
+  }
+
+  .velora-add-product-page .admin-circle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .velora-add-product-heading {
+    align-items: flex-start;
+  }
+
+  .velora-product-heading-mark {
+    width: 46px;
+    height: 46px;
+    font-size: 1rem;
+  }
+
+  .velora-product-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .velora-product-field-row,
+  .velora-product-field-row.is-three-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .velora-product-form-actions {
+    display: block;
+  }
+
+  .velora-product-submit {
+    width: 100%;
+  }
+}
