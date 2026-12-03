@@ -16,7 +16,10 @@ const { stringify } = require("querystring")
 const jwt =require("jsonwebtoken")
 const key = process.env.JWT_SECRET;
 const mongoUri = process.env.MONGODB_URI
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:3000")
+const defaultFrontendOrigin = process.env.PORT
+    ? "https://velora-123-git-main-rajpreet.vercel.app"
+    : "http://localhost:3000"
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || defaultFrontendOrigin)
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean)
