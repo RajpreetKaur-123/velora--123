@@ -1,5 +1,6 @@
 
 import React from "react";
+import Category from "./categories";
 
 
 export const DashboardHeader = () => {
@@ -16,11 +17,18 @@ export const DashboardHeader = () => {
             </div>
 
             <div className="header-right">
-                <i className="fa-regular fa-bell"></i>
+                 <NavLink className={({ isActive }) => `velora-nav-link${isActive ? " is-active" : ""}`} to="/addproduct" onClick={addproduct}>
+                              Contact
+                            </NavLink>
+                             <NavLink className={({ isActive }) => `velora-nav-link${isActive ? " is-active" : ""}`} to="/category" onClick={Category}>
+                                          Contact
+                                        </NavLink>
+                
 
                 <div className="admin-profile">
                     <div className="admin-circle">A</div>
                     <span>Admin</span>
+                    
                     <i className="fa-solid fa-chevron-down"></i>
                 </div>
             </div>

@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { DashboardHeader } from "./dashboardheader";
 import "./categories.css";
+import { UserContext } from "./context";
+import { useNavigate } from "react-router-dom";
 
 const useImagePreview = (image) => {
   const [previewUrl, setPreviewUrl] = useState("");
@@ -28,6 +30,8 @@ export const Category = () => {
   const [categories, setcategories] = useState([])
   const categoryImagePreview = useImagePreview(categoryImage);
   const brandImagePreview = useImagePreview(BrandImage);
+  const {utype}=useContext(UserContext)
+  const navigate=useNavigate()
 
   useEffect(() => {
     fetch("http://localhost:9000/api/getcategory")
@@ -81,8 +85,10 @@ export const Category = () => {
   };
 
   return (
-    <main className="category-management-page">
-      <DashboardHeader />
+    <>
+    {
+      utype==="Admin"?<main className="category-management-page">
+   
 
       <div className="category-management-content">
         <header className="category-management-heading">
@@ -253,7 +259,9 @@ export const Category = () => {
           </section>
         </div>
       </div>
-    </main>
+    </main>:navigate("/")
+    }
+    </>
   );
 };
 

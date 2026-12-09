@@ -164,7 +164,7 @@ export const Dashboard = () => {
 
     return (
         <main className="dashboard-page">
-            <DashboardHeader />
+          
 
             <header className="dashboard-overview-heading">
                 <div>

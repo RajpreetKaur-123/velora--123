@@ -5,6 +5,7 @@ import {Navbar} from "./components/navbar"
 import { Footer } from './components/footer';
 import Rout from './components/router';
 import { UserContext } from './components/context';
+import { DashboardHeader } from './components/dashboardheader';
 
 
 
@@ -36,7 +37,9 @@ function App() {
 }, [])
   return (
     <div className="App">
-     <Navbar></Navbar>
+    {
+      utype==="Admin"?<DashboardHeader></DashboardHeader>:<Navbar></Navbar>
+    }
     <UserContext value={{utype,setutype,uid,setuid,Email,setEmail}}>
         <Rout />
     </UserContext>

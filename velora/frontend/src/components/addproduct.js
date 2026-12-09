@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect,useContext } from "react";
 import { DashboardHeader } from "./dashboardheader";
 import "./addproduct.css";
+import { UserContext } from "./context";
+import { useNavigate } from "react-router-dom";
 
 const useProductImagePreview = (image) => {
   const [previewUrl, setPreviewUrl] = useState("");
@@ -31,6 +33,8 @@ export const AddProduct = () => {
   const [stock, setStock] = useState("");
   const [image, setImage] = useState(null);
   const imagePreview = useProductImagePreview(image);
+  const { uid,utype } = useContext(UserContext);
+  const Navigate=useNavigate()
 
   const selectedCategory = categories.find((item) => item._id === category);
   const selectedBrand = brands.find((item) => item._id === categorybrand);
@@ -84,9 +88,10 @@ export const AddProduct = () => {
   }, []);
 
   return (
-    <main className="velora-add-product-page">
-      <DashboardHeader />
-
+   <>
+   {
+    utype==="Admin"? <main className="velora-add-product-page">
+      
       <div className="velora-add-product-content">
         <header className="velora-add-product-heading">
           <div>
@@ -327,7 +332,9 @@ export const AddProduct = () => {
           </aside>
         </form>
       </div>
-    </main>
+    </main>:Navigate("/")
+   }
+   </>
   );
 };
 
