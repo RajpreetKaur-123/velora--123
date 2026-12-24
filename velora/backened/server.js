@@ -21,7 +21,7 @@ const defaultFrontendOrigins = [
     "https://velora-123-git-main-rajpreet.vercel.app",
     "http://localhost:3000",
 ]
-const configuredFrontendOrigins = (process.env.FRONTEND_ORIGIN || "")
+const configuredFrontendOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:3000/")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean)
