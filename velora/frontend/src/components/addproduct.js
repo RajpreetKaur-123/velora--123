@@ -1,5 +1,4 @@
 import React, { useState, useEffect,useContext } from "react";
-import { DashboardHeader } from "./dashboardheader";
 import "./addproduct.css";
 import { UserContext } from "./context";
 import { useNavigate } from "react-router-dom";
@@ -33,7 +32,7 @@ export const AddProduct = () => {
   const [stock, setStock] = useState("");
   const [image, setImage] = useState(null);
   const imagePreview = useProductImagePreview(image);
-  const { uid,utype } = useContext(UserContext);
+  const { utype } = useContext(UserContext);
   const Navigate=useNavigate()
 
   const selectedCategory = categories.find((item) => item._id === category);

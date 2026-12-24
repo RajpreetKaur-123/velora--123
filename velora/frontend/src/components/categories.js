@@ -1,5 +1,4 @@
 import React, { useContext, useEffect, useState } from "react";
-import { DashboardHeader } from "./dashboardheader";
 import "./categories.css";
 import { UserContext } from "./context";
 import { useNavigate } from "react-router-dom";
