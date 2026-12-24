@@ -33,12 +33,21 @@ if (!key) {
 
 app.use(cors({ origin: allowedOrigins }))
 app.use(express.json())
-app.listen(process.env.PORT || 9000, () => {
-    console.log("server is running")
-})
-mongoose.connect(mongoUri)
-    .then(() => console.log("database connected"))
-    .catch((error) => console.log(error))
+const startServer = async () => {
+    try {
+        await mongoose.connect(mongoUri)
+        console.log("database connected")
+
+        app.listen(process.env.PORT || 9000, () => {
+            console.log("server is running")
+        })
+    } catch (error) {
+        console.error("MongoDB connection failed. Check the MONGODB_URI credentials and Atlas database user.", error)
+        process.exit(1)
+    }
+}
+
+startServer()
 
 const velora = mongoose.Schema({
     FullName: String,
