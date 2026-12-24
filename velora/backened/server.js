@@ -16,13 +16,16 @@ const { stringify } = require("querystring")
 const jwt =require("jsonwebtoken")
 const key = process.env.JWT_SECRET;
 const mongoUri = process.env.MONGODB_URI
-const defaultFrontendOrigin = process.env.PORT
-    ? "https://velora-123-git-main-rajpreet.vercel.app"
-    : "http://localhost:3000"
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || defaultFrontendOrigin)
+const defaultFrontendOrigins = [
+    "https://velora-123.vercel.app",
+    "https://velora-123-git-main-rajpreet.vercel.app",
+    "http://localhost:3000",
+]
+const configuredFrontendOrigins = (process.env.FRONTEND_ORIGIN || "")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean)
+const allowedOrigins = [...new Set([...defaultFrontendOrigins, ...configuredFrontendOrigins])]
 
 if (!mongoUri) {
     throw new Error("Missing required environment variable: MONGODB_URI")
