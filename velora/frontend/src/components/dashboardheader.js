@@ -1,6 +1,6 @@
 
 import React from "react";
-import Category from "./categories";
+import { NavLink } from "react-router-dom";
 
 
 export const DashboardHeader = () => {
@@ -17,11 +17,11 @@ export const DashboardHeader = () => {
             </div>
 
             <div className="header-right">
-                 <NavLink className={({ isActive }) => `velora-nav-link${isActive ? " is-active" : ""}`} to="/addproduct" onClick={addproduct}>
-                              Contact
+                 <NavLink className={({ isActive }) => `velora-nav-link${isActive ? " is-active" : ""}`} to="/AddProduct">
+                              Add product
                             </NavLink>
-                             <NavLink className={({ isActive }) => `velora-nav-link${isActive ? " is-active" : ""}`} to="/category" onClick={Category}>
-                                          Contact
+                             <NavLink className={({ isActive }) => `velora-nav-link${isActive ? " is-active" : ""}`} to="/Category">
+                                          Categories
                                         </NavLink>
                 
 
